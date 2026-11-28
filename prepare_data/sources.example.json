@@ -1,0 +1,9 @@
+{
+  "_help": "Copy to prepare_data/sources.json (git ignores it) and list one entry per document. include: use it or not. category: any label. split: train, or test for whole documents held out for the final test. Optional per document: strip_title, split_sections, fix_glued, strip_regex (list of Python regexes removed from each line), short_id (anonymous document label).",
+  "_names": ["Firstname Lastname", "Lastname", "Co-author Name"],
+  "_id_patterns": ["\\b\\d{7}\\b"],
+  "_replace": [["\\[name\\]", "the tool"]],
+
+  "My essay.pdf": {"include": true, "category": "essay", "split": "train", "strip_title": true},
+  "My research proposal.docx": {"include": true, "category": "research_proposal", "split": "test", "short_id": "Proposal_A"}
+}

@@ -1,0 +1,16 @@
+# Colab already has torch, transformers, datasets, accelerate, scikit-learn, numpy and matplotlib;
+# there, only peft and bitsandbytes need installing (see the notebook).
+torch
+transformers>=4.45
+datasets
+accelerate
+peft
+bitsandbytes
+scikit-learn
+numpy
+matplotlib
+pytest
+
+# only for prepare_data/extract.py
+pypdf
+python-docx

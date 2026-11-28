@@ -1,0 +1,65 @@
+{
+  "data_dir": "data",
+  "out_dir": "runs/main",
+  "pairs_file": null,
+  "seed": 13,
+
+  "models": {
+    "learner": "Qwen/Qwen2.5-1.5B-Instruct",
+    "neutralizer": "Qwen/Qwen2.5-7B-Instruct",
+    "neutralizer_4bit": true,
+    "meaning": "cross-encoder/nli-deberta-v3-base"
+  },
+
+  "pairs": {
+    "versions_per_passage": 2,
+    "temperatures": [0.3, 0.8],
+    "min_meaning": 0.70,
+    "max_copy_ratio": 0.90,
+    "batch_size": 4,
+    "max_new_tokens": 600
+  },
+
+  "finetune": {
+    "epochs": 3,
+    "keep_best_epoch": true,
+    "learning_rate": 0.0002,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "grad_accum": 8,
+    "max_len": 1024,
+    "train_fraction": 1.0
+  },
+
+  "preference": {
+    "enabled": true,
+    "drafts_per_passage": 4,
+    "temperature": 0.9,
+    "batch_size": 4,
+    "min_reward_gap": 0.15,
+    "use_my_text_as_winner": true,
+    "beta": 0.1,
+    "nll_weight": 0.1,
+    "learning_rate": 0.00002,
+    "epochs": 2,
+    "grad_accum": 8,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "max_len": 1024
+  },
+
+  "steering": {
+    "enabled": true,
+    "layer_fraction": 0.5,
+    "strengths": [0.02, 0.05, 0.1]
+  },
+
+  "evaluate": {
+    "few_shot_examples": 3,
+    "bootstrap_samples": 1000,
+    "batch_size": 4,
+    "max_new_tokens": 600,
+    "human_test_items": 12
+  }
+}
