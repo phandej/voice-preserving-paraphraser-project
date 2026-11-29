@@ -30,6 +30,55 @@ On 17 passages from 2 documents the model never saw (second run; details and the
 - **Preference tuning with fact checks made it more careful**: facts kept went from 11 to 16 of 17 (+0.29 [0.12, 0.53]), at the cost of copying more of the input.
 - **Not ready to use unchecked**: one rewrite still turns "1.5 years" into "one year", some merged sentences change what is claimed, and plural nouns sometimes become singular.
 
+## Example output
+
+One neutral paragraph, not from the author's writing, rewritten by three systems (one run on a Colab CPU, greedy
+decoding). It illustrates the behaviour; it is not part of the evaluation.
+
+**Plain input**
+
+> Antimicrobial resistance (AMR) happens when bacteria change so that the medicines used to treat them stop
+> working. In 2019, about 1.27 million deaths were directly caused by drug-resistant bacterial infections
+> (Murray et al., 2022). Many hospitals now use antimicrobial stewardship programs to reduce the use of
+> antibiotics that are not needed. These programs can also lower costs, but they need trained staff and good
+> laboratory data.
+
+**Untrained Qwen2.5-1.5B (zero-shot)**: facts check failed, lost "AMR"; word overlap with the input 0.19
+
+> Infections caused by resistant bacteria have become a major threat globally. According to Murray et al.
+> (2022), approximately 1.27 million people died from these infections in 2019 alone. To combat this issue,
+> many healthcare facilities implement antimicrobial stewardship programs. These initiatives aim to minimize
+> unnecessary antibiotic usage while ensuring patients receive appropriate treatment. While such programs help
+> control costs, their success depends on well-trained personnel and accurate laboratory data.
+
+**Fine-tuned (SFT)**: facts check passed; word overlap 0.30
+
+> Antimicrobial resistance (AMR) is a phenomenon where bacteria evolve such that the drugs we use to cure them
+> become ineffective. According to Murray et al. (2022), there were 1.27 million people who died from
+> drug-resistant bacterial infection in 2019 alone. Now, many hospitals have implemented antimicrobial stewardship
+> programs to decrease unnecessary antibiotic usage. This approach reduces healthcare expenses while requiring
+> well-trained personnel and robust laboratory information systems.
+
+**Final model (SFT + DPO)**: facts check passed; word overlap 0.48
+
+> Antimicrobial resistance (AMR) is a phenomenon where bacteria evolve such that the drugs used for treatment
+> no longer work. In 2019, approximately 1.27 million people died from drug-resistant bacterial infection
+> (Murray et al., 2022). Now, many hospitals have implemented antimicrobial stewardship programs to decrease
+> unnecessary antibiotic usage. This program can also reduce cost, but it requires trained personnel and good
+> laboratory data.
+
+**A passed facts check is not proof of the same meaning.** It compares numbers, citations and acronyms only. Here:
+
+- Every system weakened "deaths were directly caused by" to "people died from".
+- The untrained model dropped the definition of AMR and added a claim ("while ensuring patients receive appropriate
+  treatment").
+- SFT dropped "about", turned "can also lower costs" into "reduces healthcare expenses", and changed "laboratory
+  data" to "laboratory information systems".
+- Both trained models wrote "infection" for "infections". The final model stays closer to the input than SFT, but also
+  wrote "this program" for "these programs".
+
+Read every rewrite against its source before using it.
+
 ## How it works
 
 | Step | Command | What it does |
